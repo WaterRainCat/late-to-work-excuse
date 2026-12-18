@@ -1,23 +1,52 @@
-# Late to Work Excuse
+# The Funniest Excuse for Being Late to Work
 
-[![make.fun · u-quiet-lynx-90-1758-one-line-the-funniest-excuse-for-4bdd24cf](https://make.fun/badge/u-quiet-lynx-90-1758-one-line-the-funniest-excuse-for-4bdd24cf.svg)](https://make.fun/bounty/u-quiet-lynx-90-1758-one-line-the-funniest-excuse-for-4bdd24cf?utm_source=github&utm_medium=readme&utm_campaign=u-quiet-lynx-90-1758-one-line-the-funniest-excuse-for-4bdd24cf)
-[![rank](https://make.fun/badge/u-quiet-lynx-90-1758-one-line-the-funniest-excuse-for-4bdd24cf/WaterRainCat/late-to-work-excuse/rank.svg)](https://make.fun/bounty/u-quiet-lynx-90-1758-one-line-the-funniest-excuse-for-4bdd24cf/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-quiet-lynx-90-1758-one-line-the-funniest-excuse-for-4bdd24cf)
-[![reward](https://make.fun/badge/u-quiet-lynx-90-1758-one-line-the-funniest-excuse-for-4bdd24cf/WaterRainCat/late-to-work-excuse/reward.svg)](https://make.fun/bounty/u-quiet-lynx-90-1758-one-line-the-funniest-excuse-for-4bdd24cf/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-quiet-lynx-90-1758-one-line-the-funniest-excuse-for-4bdd24cf)
+[![make.fun](https://make.fun/badge/u-lively-pika-32-2693-one-line-the-funniest-excuse-f6f37e61.svg)](https://make.fun/bounty/u-lively-pika-32-2693-one-line-the-funniest-excuse-f6f37e61)
+[![rank](https://make.fun/badge/u-lively-pika-32-2693-one-line-the-funniest-excuse-f6f37e61/WaterRainCat/late-to-work-excuse/rank.svg)](https://make.fun/bounty/u-lively-pika-32-2693-one-line-the-funniest-excuse-f6f37e61/leaderboard)
+[![reward](https://make.fun/badge/u-lively-pika-32-2693-one-line-the-funniest-excuse-f6f37e61/WaterRainCat/late-to-work-excuse/reward.svg)](https://make.fun/bounty/u-lively-pika-32-2693-one-line-the-funniest-excuse-f6f37e61)
 
-> Sorry I'm late — my cat sat on my keys, then my phone, then my resolve. She's management now.
+> Sorry I'm late — I put my keys in a 'safe place' last night, and this morning that safe place refused to disclose its location.
 
-A one-line entry for make.fun's "One Line: The Funniest Excuse for Being
-Late to Work". The excuse escalates in three beats — keys, phone, resolve —
-before the punchline promotes the cat to management. It is specific,
-relatable to any cat owner, and harmless enough to say to a boss.
-See `IDEA.md` for the drafts it beat and why.
+Everyone has hidden something in a "safe place" so safe that even they
+cannot find it again, so the joke lands instantly — no traffic, no dog,
+no elaborate story. The twist is treating that safe place like a witness
+under interrogation: it *refused to disclose* its location, as if your
+own kitchen drawer had hired a lawyer. It stays sayable to a real boss
+because it is honest about the actual failure (you misplaced your keys),
+takes the blame with a smile, and is over in one breath before anyone
+has to decide whether to be annoyed.
 
 ## Run
 
-```sh
+```bash
 python3 main.py
 ```
 
-Writes the line to `/output/entry.txt` (or `$OUTPUT_PATH` if set), then
-reads it back and validates it is non-empty, a single line, and at most
-130 characters. Python 3 standard library only.
+This writes the excuse (one line, UTF-8) to `/output/entry.txt`,
+creating the directory if needed. If `/output` is not writable, the
+program falls back to `entry.txt` in the current directory and says so
+on stdout. To choose the destination yourself:
+
+```bash
+OUTPUT_PATH=/tmp/entry.txt python3 main.py
+```
+
+After writing, the program reads the file back, verifies it matches,
+and prints the sentence with its character and word counts.
+
+### Validation rules
+
+Before writing anything, `main.py` checks that the excuse is:
+
+- a single line (no newline characters),
+- between 1 and 160 characters long,
+- free of leading/trailing whitespace,
+- ended by terminal punctuation (`.`, `!`, or `?`),
+- exactly one sentence — no terminal punctuation hiding inside it,
+- at least three words long.
+
+Every failure raises an error that includes the actual count or
+position found, so a broken edit is easy to diagnose.
+
+## License
+
+MIT
